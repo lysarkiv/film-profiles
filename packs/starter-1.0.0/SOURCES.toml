@@ -1,0 +1,233 @@
+# Where every file in this pack comes from. Written by tools/build_packs.py.
+# Files made in this repository have no commit: see the repository history.
+format = 1
+
+[[file]]
+path = "CHANGELOG.txt"
+sha256 = "dc5d9c6536d724763e47d3047becbed23fc03f35b9710b1d2f895a3319261785"
+repository = "https://github.com/tkjaer/film-profiles"
+authors = ["Thomas Kjær Aabo"]
+licence = "CC-BY-SA-4.0"
+changed = false
+
+[[file]]
+path = "SPEKTRAFILM_LICENSE.txt"
+sha256 = "76d629501783ae52e8d63aee1e054c1e1a9713b9fe7d36fb306e25b1d14b24e9"
+repository = "https://github.com/andreavolpato/spektrafilm"
+commit = "28bf883e1672e884307edc75852549376e13644e"
+source_path = "src/spektrafilm/data/license/SPEKTRAFILM_LICENSE.txt"
+authors = ["Andrea Volpato"]
+licence = "CC-BY-SA-4.0"
+changed = false
+
+[[file]]
+path = "filters/dichroics/thorlabs/filter_c.csv"
+sha256 = "114a7afdc772b7ab2561c9ca54872dcac04c71bd8c20295774f45325c44b200b"
+repository = "https://github.com/andreavolpato/spektrafilm"
+commit = "28bf883e1672e884307edc75852549376e13644e"
+source_path = "src/spektrafilm/data/filters/dichroics/thorlabs/filter_c.csv"
+authors = ["Andrea Volpato"]
+licence = "CC-BY-SA-4.0"
+changed = false
+note = "Thorlabs dichroic filter curves, as collected in spektrafilm. Optional: at 28bf883 the default enlarger uses analytic dichroics"
+
+[[file]]
+path = "filters/dichroics/thorlabs/filter_m.csv"
+sha256 = "6bbb5491980138d0a3b3e691da552497363e483ca10a87b5b03a2684734d2f24"
+repository = "https://github.com/andreavolpato/spektrafilm"
+commit = "28bf883e1672e884307edc75852549376e13644e"
+source_path = "src/spektrafilm/data/filters/dichroics/thorlabs/filter_m.csv"
+authors = ["Andrea Volpato"]
+licence = "CC-BY-SA-4.0"
+changed = false
+note = "Thorlabs dichroic filter curves, as collected in spektrafilm. Optional: at 28bf883 the default enlarger uses analytic dichroics"
+
+[[file]]
+path = "filters/dichroics/thorlabs/filter_y.csv"
+sha256 = "ba50c8d55b94a8ea98b406a34f45783dd5719d6dcb220c0c3528fdb825a60ad0"
+repository = "https://github.com/andreavolpato/spektrafilm"
+commit = "28bf883e1672e884307edc75852549376e13644e"
+source_path = "src/spektrafilm/data/filters/dichroics/thorlabs/filter_y.csv"
+authors = ["Andrea Volpato"]
+licence = "CC-BY-SA-4.0"
+changed = false
+note = "Thorlabs dichroic filter curves, as collected in spektrafilm. Optional: at 28bf883 the default enlarger uses analytic dichroics"
+
+[[file]]
+path = "filters/heat_absorbing/schott/KG3.csv"
+sha256 = "7654aa57fa8e42ae280e8d679ae9ebf8cef48ed5cbe6c2ab43eba1c6608f3d1f"
+repository = "https://github.com/andreavolpato/spektrafilm"
+commit = "28bf883e1672e884307edc75852549376e13644e"
+source_path = "src/spektrafilm/data/filters/heat_absorbing/schott/KG3.csv"
+authors = ["Andrea Volpato"]
+licence = "CC-BY-SA-4.0"
+changed = false
+note = "Schott KG3 heat-absorbing glass curve, as collected in spektrafilm"
+
+[[file]]
+path = "filters/heat_absorbing/schott/info.txt"
+sha256 = "cd9ae1fa3694cf0d6c422cfafd06e80250520023479294d628f4d678a1ba58db"
+repository = "https://github.com/andreavolpato/spektrafilm"
+commit = "28bf883e1672e884307edc75852549376e13644e"
+source_path = "src/spektrafilm/data/filters/heat_absorbing/schott/info.txt"
+authors = ["Andrea Volpato"]
+licence = "CC-BY-SA-4.0"
+changed = false
+
+[[file]]
+path = "filters/lens_transmission/canon/canon_24_f28_is.csv"
+sha256 = "6edc1be37bc22ef4e36b98981c09c45ff0e9b3a3ce80e00c62906d8ec941df3a"
+repository = "https://github.com/andreavolpato/spektrafilm"
+commit = "28bf883e1672e884307edc75852549376e13644e"
+source_path = "src/spektrafilm/data/filters/lens_transmission/canon/canon_24_f28_is.csv"
+authors = ["Andrea Volpato"]
+licence = "CC-BY-SA-4.0"
+changed = false
+note = "Canon 24 mm f/2.8 IS lens transmission, as collected in spektrafilm"
+
+[[file]]
+path = "filters/lens_transmission/canon/canon_24_f28_is_info.txt"
+sha256 = "3f776692ad77f102afa228ad87498050e09681cc296ab83f717215e21f6ed04e"
+repository = "https://github.com/andreavolpato/spektrafilm"
+commit = "28bf883e1672e884307edc75852549376e13644e"
+source_path = "src/spektrafilm/data/filters/lens_transmission/canon/canon_24_f28_is_info.txt"
+authors = ["Andrea Volpato"]
+licence = "CC-BY-SA-4.0"
+changed = false
+
+[[file]]
+path = "filters/neutral_print_filters.json"
+sha256 = "ec998be98f6620be54c5807162d7a6b058ed136eec9671317519379b5109c7e6"
+repository = "https://github.com/tkjaer/film-profiles"
+derived_from = "https://github.com/andreavolpato/spektrafilm"
+derived_from_commit = "28bf883e1672e884307edc75852549376e13644e"
+derived_from_path = "src/spektrafilm/data/filters/neutral_print_filters.json"
+authors = ["Andrea Volpato", "Thomas Kjær Aabo"]
+licence = "CC-BY-SA-4.0"
+changed = true
+change = "Re-solved for the Arctic 2026 (beta04) table with tools/solve_neutral_filters.py (spektrafilm's solve_neutral_filter_shifts); only the starter pairs are kept"
+
+[[file]]
+path = "luts/spectral_upsampling/arctic2026beta04_reflectance_xy_tc.npy"
+sha256 = "cf5b3dafad6470cdd3981038149374c967820654b94142332808681d364083a6"
+repository = "https://github.com/andreavolpato/spektrafilm"
+commit = "28bf883e1672e884307edc75852549376e13644e"
+source_path = "src/spektrafilm/data/luts/spectral_upsampling/arctic2026beta04_reflectance_xy_tc.npy"
+authors = ["Andrea Volpato"]
+licence = "CC-BY-SA-4.0"
+changed = false
+
+[[file]]
+path = "luts/spectral_upsampling/arctic2026beta04_reflectance_xy_tc.toml"
+sha256 = "4bbc5183fb86a767d53c3851bffb02500a494f77bc9a8c1f447fbd2c05371d0e"
+repository = "https://github.com/andreavolpato/spektrafilm"
+commit = "28bf883e1672e884307edc75852549376e13644e"
+source_path = "src/spektrafilm/data/luts/spectral_upsampling/arctic2026beta04_reflectance_xy_tc.toml"
+authors = ["Andrea Volpato"]
+licence = "CC-BY-SA-4.0"
+changed = false
+
+[[file]]
+path = "pack.toml"
+sha256 = "8829a591734a18b0b4f898fee7b85fda5c999badf7919b6ef7a06e51e01c4ba4"
+repository = "https://github.com/tkjaer/film-profiles"
+authors = ["Thomas Kjær Aabo"]
+licence = "CC-BY-SA-4.0"
+changed = false
+
+[[file]]
+path = "presets/couplers.toml"
+sha256 = "c155474dbab62674bd52540c3a5b6f72d57d36453c3b99cc551780dd0b514531"
+repository = "https://github.com/andreavolpato/spektrafilm"
+commit = "28bf883e1672e884307edc75852549376e13644e"
+source_path = "src/spektrafilm/data/presets/couplers.toml"
+authors = ["Andrea Volpato"]
+licence = "CC-BY-SA-4.0"
+changed = false
+
+[[file]]
+path = "presets/grain.toml"
+sha256 = "e3537e9c987b3d9e5f916d697c3726014da4f6387d3f5aae57edc88ba54c9de6"
+repository = "https://github.com/andreavolpato/spektrafilm"
+commit = "28bf883e1672e884307edc75852549376e13644e"
+source_path = "src/spektrafilm/data/presets/grain.toml"
+authors = ["Andrea Volpato"]
+licence = "CC-BY-SA-4.0"
+changed = false
+
+[[file]]
+path = "profiles/fujifilm_provia_100f.json"
+sha256 = "fed3f45ae581996b2a5b826b8b5d19ccd1a6f7854fff475aa64d2755940b9c20"
+repository = "https://github.com/andreavolpato/spektrafilm"
+commit = "28bf883e1672e884307edc75852549376e13644e"
+source_path = "src/spektrafilm/data/profiles/fujifilm_provia_100f.json"
+authors = ["Andrea Volpato"]
+licence = "CC-BY-SA-4.0"
+copyright = "Copyright (c) 2026 Andrea Volpato. Licensed under CC BY-SA 4.0."
+changed = false
+
+[[file]]
+path = "profiles/kodak_2302.json"
+sha256 = "145d7ec07f070c2985d8c5f5845206903e00a6c2a5fed39d402368acbc8252b4"
+repository = "https://github.com/andreavolpato/spektrafilm"
+commit = "28bf883e1672e884307edc75852549376e13644e"
+source_path = "src/spektrafilm/data/profiles/kodak_2302.json"
+authors = ["Andrea Volpato"]
+licence = "CC-BY-SA-4.0"
+copyright = "Copyright (c) 2026 Andrea Volpato. Licensed under CC BY-SA 4.0."
+changed = false
+
+[[file]]
+path = "profiles/kodak_doublex.json"
+sha256 = "4c36da545d10463b6249074bf644501082a11853aa08e8fbc1a8282b3d6709e5"
+repository = "https://github.com/andreavolpato/spektrafilm"
+commit = "28bf883e1672e884307edc75852549376e13644e"
+source_path = "src/spektrafilm/data/profiles/kodak_doublex.json"
+authors = ["Andrea Volpato"]
+licence = "CC-BY-SA-4.0"
+copyright = "Copyright (c) 2026 Andrea Volpato. Licensed under CC BY-SA 4.0."
+changed = false
+
+[[file]]
+path = "profiles/kodak_ektar_100.json"
+sha256 = "ec772dd4424c0b4e468697a8a64b37e73af765b1e6cbf050497155e80e72750f"
+repository = "https://github.com/andreavolpato/spektrafilm"
+commit = "28bf883e1672e884307edc75852549376e13644e"
+source_path = "src/spektrafilm/data/profiles/kodak_ektar_100.json"
+authors = ["Andrea Volpato"]
+licence = "CC-BY-SA-4.0"
+copyright = "Copyright (c) 2026 Andrea Volpato. Licensed under CC BY-SA 4.0."
+changed = false
+
+[[file]]
+path = "profiles/kodak_gold_200.json"
+sha256 = "e1fb1fb3b728c67be42524cfca77e03ebded2d53d81ca89f5f8d58bf5ab3291e"
+repository = "https://github.com/andreavolpato/spektrafilm"
+commit = "28bf883e1672e884307edc75852549376e13644e"
+source_path = "src/spektrafilm/data/profiles/kodak_gold_200.json"
+authors = ["Andrea Volpato"]
+licence = "CC-BY-SA-4.0"
+copyright = "Copyright (c) 2026 Andrea Volpato. Licensed under CC BY-SA 4.0."
+changed = false
+
+[[file]]
+path = "profiles/kodak_portra_400.json"
+sha256 = "eb8b733fd8f79223b93ee389f1f32774378ea1905364ed658e4ce1d46ec1c069"
+repository = "https://github.com/andreavolpato/spektrafilm"
+commit = "28bf883e1672e884307edc75852549376e13644e"
+source_path = "src/spektrafilm/data/profiles/kodak_portra_400.json"
+authors = ["Andrea Volpato"]
+licence = "CC-BY-SA-4.0"
+copyright = "Copyright (c) 2026 Andrea Volpato. Licensed under CC BY-SA 4.0."
+changed = false
+
+[[file]]
+path = "profiles/kodak_portra_endura.json"
+sha256 = "e3450fd941155c88e63060dcf202542ccb6da151e9ab6c56c295d7b2d4837969"
+repository = "https://github.com/andreavolpato/spektrafilm"
+commit = "28bf883e1672e884307edc75852549376e13644e"
+source_path = "src/spektrafilm/data/profiles/kodak_portra_endura.json"
+authors = ["Andrea Volpato"]
+licence = "CC-BY-SA-4.0"
+copyright = "Copyright (c) 2026 Andrea Volpato. Licensed under CC BY-SA 4.0."
+changed = false
