@@ -12,7 +12,8 @@ they are and only hashed.
 
 check needs no checkouts. It reads every pack and fails if a file is missing
 from SOURCES.toml, a hash differs, a Hanatos table is present, or pack.toml
-is not format 1.
+is not format 1. A file whose licence is NOASSERTION (not confirmed) must
+say why in licence_note.
 
 zip writes PACK_FOLDER as OUT_DIR/<folder>.zip with fixed dates and file
 order, so the same files always give the same zip, and prints its SHA-256.
@@ -31,6 +32,14 @@ ROOT = Path(__file__).resolve().parent.parent
 PACKS = ROOT / "packs"
 THIS_REPO = "https://github.com/tkjaer/film-profiles"
 CC = "CC-BY-SA-4.0"
+# SPDX for "we make no claim": used where the licence is not yet confirmed.
+UNCONFIRMED = "NOASSERTION"
+CURVES_NOTE = ("Not confirmed. A manufacturer's measured curve, as collected in spektrafilm's data "
+               "folder. SPEKTRAFILM_LICENSE.txt names only spektrafilm's profiles and their "
+               "derivatives. Andrea Volpato has been asked.")
+TABLE_NOTE = ("Not confirmed. The table has no licence line of its own. spektrafilm's README says "
+              "its \"JSON profiles and LUTs\" are CC BY-SA 4.0, which may cover it. Andrea Volpato "
+              "has been asked.")
 
 UPSTREAM = {
     "spektrafilm": {
@@ -73,9 +82,14 @@ TABLE = "luts/spectral_upsampling/{}_reflectance_xy_tc.{}"
 MALLETT_AUTHORS = ["Andrea Volpato (table)", "Ian Mallett and Cem Yuksel (method, 2019)"]
 
 
-def copy(src, path, authors, upstream_path=None, note=None):
+def copy(src, path, authors, upstream_path=None, note=None, licence=CC, licence_note=None):
     return {"kind": "copy", "src": src, "path": path, "upstream_path": upstream_path or path,
-            "authors": authors, "note": note}
+            "authors": authors, "note": note, "licence": licence, "licence_note": licence_note}
+
+
+def unconfirmed(entry, why):
+    entry.update(licence=UNCONFIRMED, licence_note=why)
+    return entry
 
 
 def made_here(path, authors, change=None, derived=None):
@@ -96,8 +110,9 @@ def spektrafilm_common(src):
     files += [copy(src, "presets/couplers.toml", authors, note=note),
               copy(src, "presets/grain.toml", authors, note=note)]
     for path, note in ENLARGER:
-        files.append(copy(src, path, VOLPATO, note=note))
-    files += [copy(src, TABLE.format("arctic2026beta04", ext), VOLPATO) for ext in ("npy", "toml")]
+        files.append(unconfirmed(copy(src, path, VOLPATO, note=note), CURVES_NOTE))
+    files += [unconfirmed(copy(src, TABLE.format("arctic2026beta04", ext), VOLPATO), TABLE_NOTE)
+              for ext in ("npy", "toml")]
     return files
 
 
@@ -114,7 +129,8 @@ def recipes(negs_profiles):
 
     full = spektrafilm_common("spektrafilm")
     full += [copy("spektrafilm", "filters/neutral_print_filters.json", VOLPATO)]
-    full += [copy("spektrafilm", TABLE.format("mallett2019", e), MALLETT_AUTHORS) for e in ("npy", "toml")]
+    full += [unconfirmed(copy("spektrafilm", TABLE.format("mallett2019", e), MALLETT_AUTHORS), TABLE_NOTE)
+             for e in ("npy", "toml")]
     full += [profile("spektrafilm", n) for n in spektrafilm_profiles()]
     full += [made_here("pack.toml", OWN), made_here("CHANGELOG.txt", OWN)]
 
@@ -132,7 +148,8 @@ def recipes(negs_profiles):
         copy("athanor", "ATHANOR_LICENSE-DATA.md", ATHANOR, upstream_path="LICENSE-DATA.md"),
         made_here("pack.toml", OWN), made_here("CHANGELOG.txt", OWN),
     ]
-    negs += [copy("negs", TABLE.format("mallett2019", e), MALLETT_AUTHORS) for e in ("npy", "toml")]
+    negs += [unconfirmed(copy("negs", TABLE.format("mallett2019", e), MALLETT_AUTHORS), TABLE_NOTE)
+             for e in ("npy", "toml")]
     negs += [profile("negs", n) for n in negs_profiles]
     return {"starter-1.0.0": starter, "spektrafilm-1.0.0": full, "negs-stocks-0.22.1": negs}
 
@@ -200,7 +217,9 @@ def write_sources(pack, entries):
             lines.append(f"commit = {q(up['commit'])}")
             lines.append(f"source_path = {q(str(Path(up['data']) / e['upstream_path']))}")
         lines.append(f"authors = {q(e['authors'])}")
-        lines.append(f"licence = {q(CC)}")
+        lines.append(f"licence = {q(e.get('licence', CC))}")
+        if e.get("licence_note"):
+            lines.append(f"licence_note = {q(e['licence_note'])}")
         if e.get("copyright"):
             lines.append(f"copyright = {q(e['copyright'])}")
         lines.append(f"changed = {'true' if e['kind'] == 'own' and e['derived'] else 'false'}")
@@ -267,6 +286,9 @@ def check(_args):
         for path in sorted(present & listed.keys()):
             if sha256(pack / path) != listed[path]["sha256"]:
                 failed.append(f"{pack.name}: {path} does not match its SHA-256")
+        for path, f in sorted(listed.items()):
+            if f.get("licence") == UNCONFIRMED and not f.get("licence_note"):
+                failed.append(f"{pack.name}: {path} has no confirmed licence and no licence_note")
         for path in sorted(present):
             if "hanatos" in path.lower():
                 failed.append(f"{pack.name}: {path} is a Hanatos table, which has no stated licence")

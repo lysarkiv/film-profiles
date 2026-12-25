@@ -1,11 +1,21 @@
 Changes to the spektrafilm data in this pack
 ============================================
 
-The profiles, presets, filter data and tables in this pack are by Andrea
+The profiles, presets and neutral print filters in this pack are by Andrea
 Volpato (https://github.com/andreavolpato/spektrafilm) and are licensed
 under CC BY-SA 4.0; see SPEKTRAFILM_LICENSE.txt. This file records how this
 pack differs from upstream, as that licence asks. SOURCES.toml gives each
-file's origin and SHA-256.
+file's origin, SHA-256 and licence.
+
+Not confirmed: the enlarger filter curves (filters/dichroics/,
+filters/heat_absorbing/, filters/lens_transmission/) are manufacturers'
+measured curves that spektrafilm collected, and SPEKTRAFILM_LICENSE.txt
+names only spektrafilm's profiles and their derivatives. The spectral
+tables have no licence line of their own. SOURCES.toml marks these files
+licence = "NOASSERTION" with a licence_note, and Andrea Volpato has been
+asked. Until he answers, this pack makes no licence claim for them.
+These files are fine for our own private use and testing; their licence
+must be confirmed (or the files replaced) before any public release.
 
 1.0.0 (2026-12-25): from the experimental branch, commit 28bf883
 
