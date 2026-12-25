@@ -8,7 +8,12 @@ Film Pack…; nothing here is built into the app.
 
 The data is not ours. Each pack keeps its upstream licence files unchanged,
 says what changed in `CHANGELOG.txt`, and records where every file came
-from in `SOURCES.toml`. All data here is licensed CC BY-SA 4.0. Film names
+from in `SOURCES.toml`. The profiles and presets are licensed CC BY-SA
+4.0. Two kinds of file are **not confirmed** yet: the enlarger filter
+curves (manufacturers' measured curves that spektrafilm collected) and the
+Arctic and Mallett spectral tables (no licence line of their own).
+`SOURCES.toml` marks them `licence = "NOASSERTION"` and says why; Andrea
+Volpato has been asked. Athanor's table is CC BY-SA 4.0. Film names
 only describe the stock: no logos, and no suggestion that any maker
 endorses this.
 
@@ -64,7 +69,7 @@ version = "1.0.0"
 name = "Starter films"             # shown in Settings
 description = "..."
 model = "spektrafilm-28bf883"      # model and data layout the files were written for
-licence = "CC-BY-SA-4.0"           # SPDX; every file's own licence is in SOURCES.toml
+licence = "CC-BY-SA-4.0"           # SPDX, for the profiles; each file's own licence is in SOURCES.toml
 credits = ["spektrafilm by Andrea Volpato, ... Licensed CC BY-SA 4.0. Modified by ..."]
 
 [tables]
@@ -99,7 +104,9 @@ A file made or changed here has `repository` set to this repository, no
 `commit` (see this repository's history), `changed = true` with a
 `change` line, and `derived_from`, `derived_from_commit` and
 `derived_from_path` naming the upstream file. `note` adds anything else
-worth knowing.
+worth knowing. `licence` is an SPDX identifier; `NOASSERTION` means the
+licence is not confirmed, and then `licence_note` says why. An app should
+show such a file's credit but make no licence claim for it.
 
 **Rules for a reader:**
 
