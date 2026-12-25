@@ -1,0 +1,23 @@
+Changes to the spektrafilm data in this pack
+============================================
+
+The profiles, presets, filter data and tables in this pack are by Andrea
+Volpato (https://github.com/andreavolpato/spektrafilm) and are licensed
+under CC BY-SA 4.0; see SPEKTRAFILM_LICENSE.txt. This file records how this
+pack differs from upstream, as that licence asks. SOURCES.toml gives each
+file's origin and SHA-256.
+
+1.0.0 (2026-12-25): from the experimental branch, commit 28bf883
+
+- profiles/: all 31 profiles. Verbatim copies. Unchanged.
+- presets/, filters/neutral_print_filters.json: verbatim copies. Unchanged.
+  The neutral print filters were tuned by upstream with the Hanatos 2025
+  table, which is not in this pack (it has no stated licence). With the
+  tables here, mid-grey prints slightly tinted until the filters are solved
+  again for the table in use; pack.toml says so (neutral_solved_for).
+- filters/dichroics/thorlabs/, filters/heat_absorbing/schott/,
+  filters/lens_transmission/canon/: verbatim copies. Unchanged.
+- luts/spectral_upsampling/: arctic2026beta04 and mallett2019, verbatim
+  copies. Unchanged.
+- Not included: the Hanatos 2025 table (no stated licence), the other
+  spectral tables, the ICC profiles and the coloured camera filters.

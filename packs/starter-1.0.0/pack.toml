@@ -1,0 +1,18 @@
+# Film pack, format 1. See README.md in https://github.com/tkjaer/film-profiles.
+format = 1
+id = "starter"
+version = "1.0.0"
+name = "Starter films"
+description = "Portra 400, Gold 200 and Ektar 100 printed on Portra Endura, Provia 100F scanned, and Double-X printed on 2302, with the Arctic 2026 (beta04) table."
+model = "spektrafilm-28bf883"
+licence = "CC-BY-SA-4.0"
+credits = [
+  "spektrafilm by Andrea Volpato, https://github.com/andreavolpato/spektrafilm, Licensed CC BY-SA 4.0. Modified by Thomas Kjær Aabo: neutral print filters re-solved for the Arctic 2026 (beta04) table.",
+]
+
+[tables]
+default = "arctic2026beta04"
+
+[filters]
+illuminant = "TH-KG3"
+neutral_solved_for = "arctic2026beta04"

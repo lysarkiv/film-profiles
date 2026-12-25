@@ -1,0 +1,34 @@
+Changes in this pack
+====================
+
+This pack is a copy of the film data that Negs 0.22.1 ships
+(https://github.com/noahhaasis/negs, tag v0.22.1, commit f822008, folder
+data/). Negs's data is spektrafilm's (by Andrea Volpato, CC BY-SA 4.0; see
+SPEKTRAFILM_LICENSE.txt) with Negs's own additions and conversions of
+Fotufilm's profiles (by MUAStudio Inc., CC BY-SA 4.0; see
+FOTUFILM_LICENSE.txt). The Athanor 2027 table is by Paulo Cunha Martins -
+Alchemy Color (CC BY-SA 4.0; see ATHANOR_LICENSE-DATA.md).
+
+NEGS_CHANGELOG.txt is Negs's own data/CHANGELOG.txt, unchanged. It records
+every way Negs's files differ from spektrafilm and Fotufilm. This file
+records only how this pack differs from Negs. SOURCES.toml gives each
+file's origin and SHA-256.
+
+0.22.1 (2026-12-25)
+
+- profiles/: all 90 profiles in Negs's data/profiles. Verbatim copies.
+  Unchanged.
+- presets/, filters/: verbatim copies of Negs's. Unchanged. The neutral
+  print filters were solved by upstream and Negs with the Hanatos 2025
+  table, which is not in this pack (pack.toml: neutral_solved_for).
+- luts/spectral_upsampling/: arctic2026beta04, mallett2019 and
+  athanor2027, verbatim copies of Negs's. Unchanged.
+- SPEKTRAFILM_LICENSE.txt, FOTUFILM_LICENSE.txt: Negs's copies, unchanged.
+- ATHANOR_LICENSE-DATA.md: Athanor's LICENSE-DATA.md at commit 64ce7c0,
+  unchanged except for the file name.
+- NEGS_CHANGELOG.txt: Negs's data/CHANGELOG.txt, unchanged except for the
+  file name.
+- Not included: the Hanatos 2025 tables (hanatos2025_irradiance_xy_tc and
+  hanatos_irradiance_xy_coeffs_250304.lut; no stated licence), Negs's
+  profile sources, film borders, scanner tables, sidecar defaults, the
+  coloured camera filters and the other dichroic filter sets.

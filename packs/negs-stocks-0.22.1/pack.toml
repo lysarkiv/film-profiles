@@ -1,0 +1,21 @@
+# Film pack, format 1. See README.md in https://github.com/tkjaer/film-profiles.
+format = 1
+id = "negs-stocks"
+version = "0.22.1"
+name = "Negs film stocks (0.22.1)"
+description = "The 90 film and paper profiles that Negs 0.22.1 ships: spektrafilm's 31, unchanged, and 59 more converted from Fotufilm or prepared from datasheets by Negs. With the Arctic 2026 (beta04), Mallett 2019 and Athanor 2027 tables."
+model = "spektrafilm-28bf883"
+licence = "CC-BY-SA-4.0"
+credits = [
+  "spektrafilm by Andrea Volpato, https://github.com/andreavolpato/spektrafilm, Licensed CC BY-SA 4.0.",
+  "Negs by Noah Haasis, https://github.com/noahhaasis/negs: profile conversions and additions, Licensed CC BY-SA 4.0.",
+  "Fotufilm by MUAStudio Inc., https://fotufilm.com, Licensed CC BY-SA 4.0. Modified by Noah Haasis (Negs): converted to the spektrafilm profile format.",
+  "Athanor 2027 by Paulo Cunha Martins - Alchemy Color, https://github.com/alchemy-color/athanor, Licensed CC BY-SA 4.0.",
+]
+
+[tables]
+default = "arctic2026beta04"
+
+[filters]
+illuminant = "TH-KG3"
+neutral_solved_for = "hanatos2025"
