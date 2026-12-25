@@ -6,16 +6,18 @@ profiles and of [Negs](https://github.com/noahhaasis/negs)'s conversions,
 put together as **film packs**. Lysarkiv installs a pack from Settings ▸ Add
 Film Pack…; nothing here is built into the app.
 
-The data is not ours. Each pack keeps its upstream licence files unchanged,
-says what changed in `CHANGELOG.txt`, and records where every file came
-from in `SOURCES.toml`. The profiles and presets are licensed CC BY-SA
-4.0. Two kinds of file are **not confirmed** yet: the enlarger filter
-curves (manufacturers' measured curves that spektrafilm collected) and the
-Arctic and Mallett spectral tables (no licence line of their own).
+The data is not ours. Each pack keeps its upstream licence files
+unchanged, says what changed in `CHANGELOG.txt`, and records where every
+file came from in `SOURCES.toml`. The profiles and presets are licensed CC
+BY-SA 4.0. Two kinds of file are **not confirmed** yet: the enlarger
+filter curves (manufacturers' measured curves that spektrafilm collected)
+and the Arctic and Mallett spectral tables (no licence line of their own).
 `SOURCES.toml` marks them `licence = "NOASSERTION"` and says why; Andrea
-Volpato has been asked. Athanor's table is CC BY-SA 4.0. Film names
-only describe the stock: no logos, and no suggestion that any maker
-endorses this.
+Volpato has been asked. These files are fine for our own private use and
+testing; their licence must be confirmed (or the files replaced) before
+any public release. Athanor's table is CC BY-SA 4.0. Film names only
+describe the stock: no logos, and no suggestion that any maker endorses
+this.
 
 ## Packs
 

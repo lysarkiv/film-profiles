@@ -4,7 +4,7 @@ format = 1
 
 [[file]]
 path = "CHANGELOG.txt"
-sha256 = "1a4d11a682330519e349b28326b41fa6f3b7e1868649f494f450451d260e3e3e"
+sha256 = "476b8c5f9dfd840affcdb00545c61bbe0f0da775a85da5a9deda55965c1dc17d"
 repository = "https://github.com/tkjaer/film-profiles"
 authors = ["Thomas Kjær Aabo"]
 licence = "CC-BY-SA-4.0"
