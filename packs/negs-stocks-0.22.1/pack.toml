@@ -8,9 +8,10 @@ model = "spektrafilm-28bf883"
 licence = "CC-BY-SA-4.0"
 credits = [
   "spektrafilm by Andrea Volpato, https://github.com/andreavolpato/spektrafilm, Licensed CC BY-SA 4.0.",
-  "Negs by Noah Haasis, https://github.com/noahhaasis/negs: profile conversions and additions, Licensed CC BY-SA 4.0.",
+  "Negs by Noah Haasis, https://github.com/noahhaasis/negs: profiles converted from Fotufilm, and profiles prepared from manufacturers' datasheets with spektrafilm's profile-creation method, Licensed CC BY-SA 4.0.",
   "Fotufilm by MUAStudio Inc., https://fotufilm.com, Licensed CC BY-SA 4.0. Modified by Noah Haasis (Negs): converted to the spektrafilm profile format.",
   "Athanor 2027 by Paulo Cunha Martins - Alchemy Color, https://github.com/alchemy-color/athanor, Licensed CC BY-SA 4.0.",
+  "Mallett 2019 table: spektrafilm's tabulation of the spectral primary decomposition by Ian Mallett and Cem Yuksel (2019).",
 ]
 
 [tables]
