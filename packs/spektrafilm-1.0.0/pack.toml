@@ -8,6 +8,7 @@ model = "spektrafilm-28bf883"
 licence = "CC-BY-SA-4.0"
 credits = [
   "spektrafilm by Andrea Volpato, https://github.com/andreavolpato/spektrafilm, Licensed CC BY-SA 4.0.",
+  "Mallett 2019 table: spektrafilm's tabulation of the spectral primary decomposition by Ian Mallett and Cem Yuksel (2019).",
 ]
 
 [tables]

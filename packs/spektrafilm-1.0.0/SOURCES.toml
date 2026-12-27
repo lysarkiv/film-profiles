@@ -158,7 +158,7 @@ changed = false
 
 [[file]]
 path = "pack.toml"
-sha256 = "db3a62912bf6400805a79b4a5420bbea3b979cd53e806a69ab7120d5433ef985"
+sha256 = "3188b7e66171cc03a01747e1696986df6803b8899f1251124513e390838533cf"
 repository = "https://github.com/tkjaer/film-profiles"
 authors = ["Thomas Kjær Aabo"]
 licence = "CC-BY-SA-4.0"
