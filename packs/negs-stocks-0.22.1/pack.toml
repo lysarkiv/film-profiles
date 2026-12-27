@@ -1,4 +1,4 @@
-# Film pack, format 1. See README.md in https://github.com/tkjaer/film-profiles.
+# Film pack, format 1. See docs/pack-format.md in https://github.com/lysarkiv/film-profiles.
 format = 1
 id = "negs-stocks"
 version = "0.22.1"

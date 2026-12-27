@@ -32,7 +32,7 @@ must be confirmed (or the files replaced) before any public release.
   with the Hanatos 2025 table, so with Arctic mid-grey prints slightly
   tinted. They were solved again for Arctic with spektrafilm's own
   solve_neutral_filter_shifts (runtime/print_balance.py at 28bf883), run by
-  tools/solve_neutral_filters.py in https://github.com/tkjaer/film-profiles.
+  tools/solve_neutral_filters.py in https://github.com/lysarkiv/film-profiles.
   The new value is upstream's value plus the solved shift. Only the
   pairs of this pack's films and papers are kept, under the TH-KG3
   illuminant. On the B&W paper kodak_2302 the solver does not move (there

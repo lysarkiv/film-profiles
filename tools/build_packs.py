@@ -30,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PACKS = ROOT / "packs"
-THIS_REPO = "https://github.com/tkjaer/film-profiles"
+THIS_REPO = "https://github.com/lysarkiv/film-profiles"
 CC = "CC-BY-SA-4.0"
 # SPDX for "we make no claim": used where the licence is not yet confirmed.
 UNCONFIRMED = "NOASSERTION"

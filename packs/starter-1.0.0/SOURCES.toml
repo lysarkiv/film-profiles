@@ -4,8 +4,8 @@ format = 1
 
 [[file]]
 path = "CHANGELOG.txt"
-sha256 = "476b8c5f9dfd840affcdb00545c61bbe0f0da775a85da5a9deda55965c1dc17d"
-repository = "https://github.com/tkjaer/film-profiles"
+sha256 = "c64f56a7c9c8652d27c3bb35bf9110b547cd8c02ab4863fe578b19719bbdfdc7"
+repository = "https://github.com/lysarkiv/film-profiles"
 authors = ["Thomas Kjær Aabo"]
 licence = "CC-BY-SA-4.0"
 changed = false
@@ -105,7 +105,7 @@ changed = false
 [[file]]
 path = "filters/neutral_print_filters.json"
 sha256 = "ec998be98f6620be54c5807162d7a6b058ed136eec9671317519379b5109c7e6"
-repository = "https://github.com/tkjaer/film-profiles"
+repository = "https://github.com/lysarkiv/film-profiles"
 derived_from = "https://github.com/andreavolpato/spektrafilm"
 derived_from_commit = "28bf883e1672e884307edc75852549376e13644e"
 derived_from_path = "src/spektrafilm/data/filters/neutral_print_filters.json"
@@ -138,8 +138,8 @@ changed = false
 
 [[file]]
 path = "pack.toml"
-sha256 = "8829a591734a18b0b4f898fee7b85fda5c999badf7919b6ef7a06e51e01c4ba4"
-repository = "https://github.com/tkjaer/film-profiles"
+sha256 = "6fea36b7ed390579ff3bb6c65002169e7df0dfc45cebbc2fb753ed6a68150ed1"
+repository = "https://github.com/lysarkiv/film-profiles"
 authors = ["Thomas Kjær Aabo"]
 licence = "CC-BY-SA-4.0"
 changed = false
