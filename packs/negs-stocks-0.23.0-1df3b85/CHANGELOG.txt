@@ -1,13 +1,13 @@
 Changes in this pack
 ====================
 
-This pack is a copy of the film data that Negs 0.22.1 ships
-(https://github.com/noahhaasis/negs, tag v0.22.1, commit f822008, folder
-data/). Negs's data is spektrafilm's (by Andrea Volpato, CC BY-SA 4.0; see
-SPEKTRAFILM_LICENSE.txt) with Negs's own additions and conversions of
-Fotufilm's profiles (by MUAStudio Inc., CC BY-SA 4.0; see
-FOTUFILM_LICENSE.txt). The Athanor 2027 table is by Paulo Cunha Martins -
-Alchemy Color (CC BY-SA 4.0; see ATHANOR_LICENSE-DATA.md).
+This pack is a copy of the film data that Negs ships
+(https://github.com/noahhaasis/negs, commit 1df3b85 on main, after tag
+v0.23.0, folder data/). Negs's data is spektrafilm's (by Andrea Volpato,
+CC BY-SA 4.0; see SPEKTRAFILM_LICENSE.txt) with Negs's own additions and
+conversions of Fotufilm's profiles (by MUAStudio Inc., CC BY-SA 4.0; see
+FOTUFILM_LICENSE.txt). The Athanor 2027 table is by Paulo Cunha
+Martins - Alchemy Color (CC BY-SA 4.0; see ATHANOR_LICENSE-DATA.md).
 
 NEGS_CHANGELOG.txt is Negs's own data/CHANGELOG.txt, unchanged. It records
 every way Negs's files differ from spektrafilm and Fotufilm. This file
@@ -23,6 +23,18 @@ licence = "NOASSERTION" with a licence_note, and Andrea Volpato has been
 asked. Until he answers, this pack makes no licence claim for them.
 These files are fine for our own private use and testing; their licence
 must be confirmed (or the files replaced) before any public release.
+
+0.23.0-1df3b85 (2026-12-28)
+
+- Negs pinned to commit 1df3b85 instead of tag v0.22.1, to take Noah
+  Haasis's credit fix before the next Negs release.
+  profiles/kodak_trix400_d76_8min.json and
+  profiles/ilford_mgrc_deluxe_grade2.json named "spektrafilm-rs
+  contributors" (Negs's earlier name) in their copyright line; they now
+  name Noah Haasis, and SOURCES.toml credits him for them. The copyright
+  line is the only change in those two files. Every other data file in
+  this pack is the same as in 0.22.1; pack.toml, CHANGELOG.txt and
+  SOURCES.toml are updated for the new pin.
 
 0.22.1 (2026-12-25)
 
