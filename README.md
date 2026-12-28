@@ -12,7 +12,7 @@ a `SOURCES.toml` recording where each file came from.
 |---|---|---|
 | `starter-1.0.0` | Portra 400, Gold 200 and Ektar 100 printed on Portra Endura; Provia 100F scanned; Double-X printed on 2302. Neutral print filters solved again for the Arctic table. | 7.3 MB |
 | `spektrafilm-1.0.0` | All 31 spektrafilm profiles, unchanged. Arctic and Mallett tables. | 17 MB |
-| `negs-stocks-0.22.1` | The 90 profiles Negs 0.22.1 ships: spektrafilm's 31, and 59 that Negs converted from Fotufilm or made from datasheets. Arctic, Mallett and Athanor tables. | 30 MB |
+| `negs-stocks-0.23.0-1df3b85` | The 90 profiles Negs ships at commit `1df3b85` (after 0.23.0): spektrafilm's 31, and 59 that Negs converted from Fotufilm or made from datasheets. Arctic, Mallett and Athanor tables. | 30 MB |
 
 ## Using a pack
 
@@ -70,7 +70,7 @@ To rebuild, check out the upstream projects at the pinned commits:
 | Upstream | Commit |
 |---|---|
 | spektrafilm, branch `experimental` | `28bf883e1672e884307edc75852549376e13644e` |
-| Negs, tag `v0.22.1` | `f822008fb2a87f85e8ffcb58d3c22fcba6b16f4a` |
+| Negs, `main` after tag `v0.23.0` | `1df3b859d331de5d9857b6674102c804321bd8b7` |
 | Athanor | `64ce7c0313ecce074afcf529a268c5d8192e42fc` |
 
 ```sh

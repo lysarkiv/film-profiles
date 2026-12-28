@@ -49,7 +49,7 @@ UPSTREAM = {
     },
     "negs": {
         "repository": "https://github.com/noahhaasis/negs",
-        "commit": "f822008fb2a87f85e8ffcb58d3c22fcba6b16f4a",  # tag v0.22.1
+        "commit": "1df3b859d331de5d9857b6674102c804321bd8b7",  # main after v0.23.0, with the credit fix
         "data": "data",
     },
     "athanor": {
@@ -151,7 +151,7 @@ def recipes(negs_profiles):
     negs += [unconfirmed(copy("negs", TABLE.format("mallett2019", e), MALLETT_AUTHORS), TABLE_NOTE)
              for e in ("npy", "toml")]
     negs += [profile("negs", n) for n in negs_profiles]
-    return {"starter-1.0.0": starter, "spektrafilm-1.0.0": full, "negs-stocks-0.22.1": negs}
+    return {"starter-1.0.0": starter, "spektrafilm-1.0.0": full, "negs-stocks-0.23.0-1df3b85": negs}
 
 
 _spektrafilm_dir = None
