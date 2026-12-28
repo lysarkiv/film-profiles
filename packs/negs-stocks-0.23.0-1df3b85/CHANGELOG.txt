@@ -32,8 +32,9 @@ must be confirmed (or the files replaced) before any public release.
   profiles/ilford_mgrc_deluxe_grade2.json named "spektrafilm-rs
   contributors" (Negs's earlier name) in their copyright line; they now
   name Noah Haasis, and SOURCES.toml credits him for them. The copyright
-  line is the only change in those two files. Every other file in this
-  pack is the same as in 0.22.1.
+  line is the only change in those two files. Every other data file in
+  this pack is the same as in 0.22.1; pack.toml, CHANGELOG.txt and
+  SOURCES.toml are updated for the new pin.
 
 0.22.1 (2026-12-25)
 
