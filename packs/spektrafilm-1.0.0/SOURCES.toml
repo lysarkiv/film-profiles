@@ -4,7 +4,7 @@ format = 1
 
 [[file]]
 path = "CHANGELOG.txt"
-sha256 = "ef9c4dec3482c56bd2c23d1c178116b7616abf5117cdb23323537424951e9a18"
+sha256 = "e576f51a1b7c2a135da48752a5113cffc143b6af13f3ab3b26a4b50fc7f90f36"
 repository = "https://github.com/lysarkiv/film-profiles"
 authors = ["Thomas Kjær Aabo"]
 licence = "CC-BY-SA-4.0"
@@ -28,7 +28,7 @@ commit = "28bf883e1672e884307edc75852549376e13644e"
 source_path = "src/spektrafilm/data/filters/dichroics/thorlabs/filter_c.csv"
 authors = ["Andrea Volpato"]
 licence = "NOASSERTION"
-licence_note = "Not confirmed. A manufacturer's measured curve, as collected in spektrafilm's data folder. SPEKTRAFILM_LICENSE.txt names only spektrafilm's profiles and their derivatives. Andrea Volpato has been asked."
+licence_note = "Not confirmed. A manufacturer's measured curve, as collected in spektrafilm's data folder. SPEKTRAFILM_LICENSE.txt names only spektrafilm's profiles and their derivatives. Negs ships the same file."
 changed = false
 note = "Thorlabs dichroic filter curves, as collected in spektrafilm. Optional: at 28bf883 the default enlarger uses analytic dichroics"
 
@@ -40,7 +40,7 @@ commit = "28bf883e1672e884307edc75852549376e13644e"
 source_path = "src/spektrafilm/data/filters/dichroics/thorlabs/filter_m.csv"
 authors = ["Andrea Volpato"]
 licence = "NOASSERTION"
-licence_note = "Not confirmed. A manufacturer's measured curve, as collected in spektrafilm's data folder. SPEKTRAFILM_LICENSE.txt names only spektrafilm's profiles and their derivatives. Andrea Volpato has been asked."
+licence_note = "Not confirmed. A manufacturer's measured curve, as collected in spektrafilm's data folder. SPEKTRAFILM_LICENSE.txt names only spektrafilm's profiles and their derivatives. Negs ships the same file."
 changed = false
 note = "Thorlabs dichroic filter curves, as collected in spektrafilm. Optional: at 28bf883 the default enlarger uses analytic dichroics"
 
@@ -52,7 +52,7 @@ commit = "28bf883e1672e884307edc75852549376e13644e"
 source_path = "src/spektrafilm/data/filters/dichroics/thorlabs/filter_y.csv"
 authors = ["Andrea Volpato"]
 licence = "NOASSERTION"
-licence_note = "Not confirmed. A manufacturer's measured curve, as collected in spektrafilm's data folder. SPEKTRAFILM_LICENSE.txt names only spektrafilm's profiles and their derivatives. Andrea Volpato has been asked."
+licence_note = "Not confirmed. A manufacturer's measured curve, as collected in spektrafilm's data folder. SPEKTRAFILM_LICENSE.txt names only spektrafilm's profiles and their derivatives. Negs ships the same file."
 changed = false
 note = "Thorlabs dichroic filter curves, as collected in spektrafilm. Optional: at 28bf883 the default enlarger uses analytic dichroics"
 
@@ -64,7 +64,7 @@ commit = "28bf883e1672e884307edc75852549376e13644e"
 source_path = "src/spektrafilm/data/filters/heat_absorbing/schott/KG3.csv"
 authors = ["Andrea Volpato"]
 licence = "NOASSERTION"
-licence_note = "Not confirmed. A manufacturer's measured curve, as collected in spektrafilm's data folder. SPEKTRAFILM_LICENSE.txt names only spektrafilm's profiles and their derivatives. Andrea Volpato has been asked."
+licence_note = "Not confirmed. A manufacturer's measured curve, as collected in spektrafilm's data folder. SPEKTRAFILM_LICENSE.txt names only spektrafilm's profiles and their derivatives. Negs ships the same file."
 changed = false
 note = "Schott KG3 heat-absorbing glass curve, as collected in spektrafilm"
 
@@ -76,7 +76,7 @@ commit = "28bf883e1672e884307edc75852549376e13644e"
 source_path = "src/spektrafilm/data/filters/heat_absorbing/schott/info.txt"
 authors = ["Andrea Volpato"]
 licence = "NOASSERTION"
-licence_note = "Not confirmed. A manufacturer's measured curve, as collected in spektrafilm's data folder. SPEKTRAFILM_LICENSE.txt names only spektrafilm's profiles and their derivatives. Andrea Volpato has been asked."
+licence_note = "Not confirmed. A manufacturer's measured curve, as collected in spektrafilm's data folder. SPEKTRAFILM_LICENSE.txt names only spektrafilm's profiles and their derivatives. Negs ships the same file."
 changed = false
 
 [[file]]
@@ -87,7 +87,7 @@ commit = "28bf883e1672e884307edc75852549376e13644e"
 source_path = "src/spektrafilm/data/filters/lens_transmission/canon/canon_24_f28_is.csv"
 authors = ["Andrea Volpato"]
 licence = "NOASSERTION"
-licence_note = "Not confirmed. A manufacturer's measured curve, as collected in spektrafilm's data folder. SPEKTRAFILM_LICENSE.txt names only spektrafilm's profiles and their derivatives. Andrea Volpato has been asked."
+licence_note = "Not confirmed. A manufacturer's measured curve, as collected in spektrafilm's data folder. SPEKTRAFILM_LICENSE.txt names only spektrafilm's profiles and their derivatives. Negs ships the same file."
 changed = false
 note = "Canon 24 mm f/2.8 IS lens transmission, as collected in spektrafilm"
 
@@ -99,7 +99,7 @@ commit = "28bf883e1672e884307edc75852549376e13644e"
 source_path = "src/spektrafilm/data/filters/lens_transmission/canon/canon_24_f28_is_info.txt"
 authors = ["Andrea Volpato"]
 licence = "NOASSERTION"
-licence_note = "Not confirmed. A manufacturer's measured curve, as collected in spektrafilm's data folder. SPEKTRAFILM_LICENSE.txt names only spektrafilm's profiles and their derivatives. Andrea Volpato has been asked."
+licence_note = "Not confirmed. A manufacturer's measured curve, as collected in spektrafilm's data folder. SPEKTRAFILM_LICENSE.txt names only spektrafilm's profiles and their derivatives. Negs ships the same file."
 changed = false
 
 [[file]]
@@ -120,7 +120,7 @@ commit = "28bf883e1672e884307edc75852549376e13644e"
 source_path = "src/spektrafilm/data/luts/spectral_upsampling/arctic2026beta04_reflectance_xy_tc.npy"
 authors = ["Andrea Volpato"]
 licence = "NOASSERTION"
-licence_note = "Not confirmed. The table has no licence line of its own. spektrafilm's README says its \"JSON profiles and LUTs\" are CC BY-SA 4.0, which may cover it. Andrea Volpato has been asked."
+licence_note = "Not confirmed. The table has no licence line of its own. spektrafilm's README says its \"JSON profiles and LUTs\" are CC BY-SA 4.0, which may cover it. Negs ships the same file and credits it as CC BY-SA 4.0."
 changed = false
 
 [[file]]
@@ -131,7 +131,7 @@ commit = "28bf883e1672e884307edc75852549376e13644e"
 source_path = "src/spektrafilm/data/luts/spectral_upsampling/arctic2026beta04_reflectance_xy_tc.toml"
 authors = ["Andrea Volpato"]
 licence = "NOASSERTION"
-licence_note = "Not confirmed. The table has no licence line of its own. spektrafilm's README says its \"JSON profiles and LUTs\" are CC BY-SA 4.0, which may cover it. Andrea Volpato has been asked."
+licence_note = "Not confirmed. The table has no licence line of its own. spektrafilm's README says its \"JSON profiles and LUTs\" are CC BY-SA 4.0, which may cover it. Negs ships the same file and credits it as CC BY-SA 4.0."
 changed = false
 
 [[file]]
@@ -142,7 +142,7 @@ commit = "28bf883e1672e884307edc75852549376e13644e"
 source_path = "src/spektrafilm/data/luts/spectral_upsampling/mallett2019_reflectance_xy_tc.npy"
 authors = ["Andrea Volpato (table)", "Ian Mallett and Cem Yuksel (method, 2019)"]
 licence = "NOASSERTION"
-licence_note = "Not confirmed. The table has no licence line of its own. spektrafilm's README says its \"JSON profiles and LUTs\" are CC BY-SA 4.0, which may cover it. Andrea Volpato has been asked."
+licence_note = "Not confirmed. The table has no licence line of its own. spektrafilm's README says its \"JSON profiles and LUTs\" are CC BY-SA 4.0, which may cover it. Negs ships the same file and credits it as CC BY-SA 4.0."
 changed = false
 
 [[file]]
@@ -153,7 +153,7 @@ commit = "28bf883e1672e884307edc75852549376e13644e"
 source_path = "src/spektrafilm/data/luts/spectral_upsampling/mallett2019_reflectance_xy_tc.toml"
 authors = ["Andrea Volpato (table)", "Ian Mallett and Cem Yuksel (method, 2019)"]
 licence = "NOASSERTION"
-licence_note = "Not confirmed. The table has no licence line of its own. spektrafilm's README says its \"JSON profiles and LUTs\" are CC BY-SA 4.0, which may cover it. Andrea Volpato has been asked."
+licence_note = "Not confirmed. The table has no licence line of its own. spektrafilm's README says its \"JSON profiles and LUTs\" are CC BY-SA 4.0, which may cover it. Negs ships the same file and credits it as CC BY-SA 4.0."
 changed = false
 
 [[file]]

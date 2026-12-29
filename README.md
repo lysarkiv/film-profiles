@@ -49,7 +49,10 @@ stock a profile simulates. No maker endorses this.
 The profiles, presets and neutral print filters are CC BY-SA 4.0, like the
 data they come from. The licences of the enlarger filter curves and of the
 Arctic and Mallett tables are not confirmed yet: `SOURCES.toml` marks them
-`NOASSERTION` and makes no licence claim for them.
+`NOASSERTION` and makes no licence claim for them. They are shared as
+spektrafilm shares them, and Negs ships the same files. If you hold the
+rights to one of them and would like it removed, write to
+`lysarkiv@tkjaer.anonaddy.com`.
 
 The scripts in `tools/` are GPL-3.0-or-later, like Lysarkiv.
 
