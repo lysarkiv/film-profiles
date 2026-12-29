@@ -36,10 +36,10 @@ CC = "CC-BY-SA-4.0"
 UNCONFIRMED = "NOASSERTION"
 CURVES_NOTE = ("Not confirmed. A manufacturer's measured curve, as collected in spektrafilm's data "
                "folder. SPEKTRAFILM_LICENSE.txt names only spektrafilm's profiles and their "
-               "derivatives. Andrea Volpato has been asked.")
+               "derivatives. Negs ships the same file.")
 TABLE_NOTE = ("Not confirmed. The table has no licence line of its own. spektrafilm's README says "
-              "its \"JSON profiles and LUTs\" are CC BY-SA 4.0, which may cover it. Andrea Volpato "
-              "has been asked.")
+              "its \"JSON profiles and LUTs\" are CC BY-SA 4.0, which may cover it. Negs ships the "
+              "same file and credits it as CC BY-SA 4.0.")
 
 UPSTREAM = {
     "spektrafilm": {
