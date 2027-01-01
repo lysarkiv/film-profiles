@@ -1,0 +1,19 @@
+# Film pack, format 1. See docs/pack-format.md in https://github.com/lysarkiv/film-profiles.
+format = 1
+id = "starter"
+version = "1.1.0"
+name = "Starter films"
+description = "Portra 400, Gold 200 and Ektar 100 printed on Portra Endura, Provia 100F scanned, and Double-X printed on 2302, with the Athanor 2027 table."
+model = "spektrafilm-28bf883"
+licence = "CC-BY-SA-4.0"
+credits = [
+  "spektrafilm by Andrea Volpato, https://github.com/andreavolpato/spektrafilm, Licensed CC BY-SA 4.0. Modified by Thomas Kjær Aabo: neutral print filters re-solved for the Athanor 2027 table.",
+  "Paulo Cunha Martins - Alchemy Color (Athanor 2027), https://github.com/alchemy-color/athanor: the Athanor 2027 spectral table, Licensed CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Unchanged.",
+]
+
+[tables]
+default = "athanor2027"
+
+[filters]
+illuminant = "TH-KG3"
+neutral_solved_for = "athanor2027"

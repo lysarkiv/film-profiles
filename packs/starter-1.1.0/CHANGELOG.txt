@@ -1,0 +1,84 @@
+Changes to the spektrafilm data in this pack
+============================================
+
+The profiles and presets in this pack are by Andrea Volpato
+(https://github.com/andreavolpato/spektrafilm) and are licensed under
+CC BY-SA 4.0; see SPEKTRAFILM_LICENSE.txt. The Athanor 2027 table is by
+Paulo Cunha Martins - Alchemy Color (https://github.com/alchemy-color/athanor)
+and is licensed under CC BY-SA 4.0; see ATHANOR_LICENSE-DATA.md. This file
+records how this pack differs from upstream, as those licences ask.
+SOURCES.toml gives each file's origin, SHA-256 and licence.
+
+Not confirmed: the enlarger filter curves (filters/dichroics/,
+filters/heat_absorbing/, filters/lens_transmission/) are manufacturers'
+measured curves that spektrafilm collected, and SPEKTRAFILM_LICENSE.txt
+names only spektrafilm's profiles and their derivatives. SOURCES.toml
+marks these files licence = "NOASSERTION" with a licence_note, so this
+pack makes no licence claim for them. They are shared as spektrafilm
+shares them, and Negs ships the same files. If a rights holder objects,
+they will be removed.
+
+1.1.0 (2027-01-01)
+
+- The spectral table is now Athanor 2027 instead of Arctic 2026 (beta04).
+  Arctic has no licence line of its own; Athanor is clearly CC BY-SA 4.0.
+  Athanor uses the same file format as Arctic, and its author benchmarks
+  it against measured spectra and real negatives as never significantly worse
+  than Arctic. Arctic is no longer in this pack. Starter 1.0.0 still has
+  it, so looks made with it keep working while 1.0.0 stays installed.
+- luts/spectral_upsampling/athanor2027_reflectance_xy_tc.npy: Athanor's
+  tables/athanor2027_reflectance_xy_tc.npy at commit 64ce7c0. Unchanged.
+- luts/spectral_upsampling/athanor2027_reflectance_xy_tc.toml: Athanor's
+  descriptor with five comment lines added by Noah Haasis, as Negs ships
+  it (commit 1df3b85). The values are Athanor's, unchanged. The same copy
+  is used as in the Negs pack, because Lysarkiv refuses two different
+  descriptors for the same table.
+- ATHANOR_LICENSE-DATA.md: Athanor's LICENSE-DATA.md at commit 64ce7c0,
+  unchanged except for the file name.
+- pack.toml: the default table and neutral_solved_for are now athanor2027,
+  and the credits name Athanor 2027.
+- filters/neutral_print_filters.json: CHANGED again. Solved for Athanor
+  the same way as for Arctic in 1.0.0 (below): upstream's value plus the
+  shift that spektrafilm's solve_neutral_filter_shifts finds with the
+  Athanor table. The B&W paper kodak_2302 keeps upstream's values. The
+  run (shifts in Kodak CC units; mid-grey a*, b* before and after):
+
+  kodak_portra_400 on kodak_portra_endura: stored C0 M51.8405 Y51.2543; shift M +0.03 Y +0.15; new C0 M51.8672 Y51.4011; mid-grey a*,b* +0.01,+0.18 -> +0.00,+0.00
+  kodak_gold_200 on kodak_portra_endura: stored C0 M58.4153 Y55.5983; shift M -0.23 Y +0.15; new C0 M58.1876 Y55.7504; mid-grey a*,b* -0.26,+0.37 -> +0.00,+0.00
+  kodak_ektar_100 on kodak_portra_endura: stored C0 M73.6153 Y59.8118; shift M -0.69 Y -1.02; new C0 M72.9234 Y58.7926; mid-grey a*,b* -0.62,-0.83 -> +0.00,+0.00
+  kodak_doublex on kodak_portra_endura: stored C0 M80.7427 Y100.737; shift M +0.00 Y +0.01; new C0 M80.747 Y100.749; mid-grey a*,b* +0.01,+0.02 -> +0.00,+0.00
+  kodak_portra_400 on kodak_2302: stored C0 M220.949 Y181.219; shift M +0.00 Y +0.00; new C0 M220.949 Y181.219; mid-grey a*,b* -0.00,+0.00 -> -0.00,+0.00
+  kodak_gold_200 on kodak_2302: stored C0 M137.237 Y1.0134; shift M +0.00 Y +0.00; new C0 M137.237 Y1.0134; mid-grey a*,b* -0.00,+0.00 -> -0.00,+0.00
+  kodak_ektar_100 on kodak_2302: stored C0 M191.057 Y178.528; shift M +0.00 Y +0.00; new C0 M191.057 Y178.528; mid-grey a*,b* -0.00,+0.00 -> -0.00,+0.00
+  kodak_doublex on kodak_2302: stored C0 M32.9645 Y43.719; shift M +0.00 Y +0.00; new C0 M32.9645 Y43.719; mid-grey a*,b* -0.00,+0.00 -> -0.00,+0.00
+
+1.0.0 (2026-12-25): from the experimental branch, commit 28bf883
+
+- profiles/: kodak_portra_400, kodak_gold_200, kodak_ektar_100,
+  fujifilm_provia_100f, kodak_doublex, kodak_portra_endura and kodak_2302.
+  Verbatim copies. Unchanged.
+- presets/couplers.toml, presets/grain.toml: verbatim copies. Unchanged.
+- filters/dichroics/, filters/heat_absorbing/, filters/lens_transmission/:
+  the Thorlabs, Schott KG3 and Canon lens curves, verbatim copies.
+  Unchanged.
+- luts/spectral_upsampling/arctic2026beta04_reflectance_xy_tc.{npy,toml}:
+  verbatim copies. Unchanged.
+- filters/neutral_print_filters.json: CHANGED. Upstream's values were tuned
+  with the Hanatos 2025 table, so with Arctic mid-grey prints slightly
+  tinted. They were solved again for Arctic with spektrafilm's own
+  solve_neutral_filter_shifts (runtime/print_balance.py at 28bf883), run by
+  tools/solve_neutral_filters.py in https://github.com/lysarkiv/film-profiles.
+  The new value is upstream's value plus the solved shift. Only the
+  pairs of this pack's films and papers are kept, under the TH-KG3
+  illuminant. On the B&W paper kodak_2302 the solver does not move (there
+  is no colour to balance), so those values are upstream's, unchanged.
+  The run (shifts in Kodak CC units; mid-grey a*, b* before and after):
+
+  kodak_portra_400 on kodak_portra_endura: stored C0 M51.8405 Y51.2543; shift M +0.03 Y +0.14; new C0 M51.8658 Y51.399; mid-grey a*,b* +0.01,+0.18 -> +0.00,+0.00
+  kodak_gold_200 on kodak_portra_endura: stored C0 M58.4153 Y55.5983; shift M -0.23 Y +0.15; new C0 M58.1857 Y55.7481; mid-grey a*,b* -0.26,+0.37 -> +0.00,+0.00
+  kodak_ektar_100 on kodak_portra_endura: stored C0 M73.6153 Y59.8118; shift M -0.69 Y -1.02; new C0 M72.9212 Y58.7902; mid-grey a*,b* -0.62,-0.83 -> +0.00,+0.00
+  kodak_doublex on kodak_portra_endura: stored C0 M80.7427 Y100.737; shift M +0.00 Y +0.01; new C0 M80.747 Y100.749; mid-grey a*,b* +0.01,+0.02 -> +0.00,+0.00
+  kodak_portra_400 on kodak_2302: stored C0 M220.949 Y181.219; shift M +0.00 Y +0.00; new C0 M220.949 Y181.219; mid-grey a*,b* -0.00,+0.00 -> -0.00,+0.00
+  kodak_gold_200 on kodak_2302: stored C0 M137.237 Y1.0134; shift M +0.00 Y +0.00; new C0 M137.237 Y1.0134; mid-grey a*,b* -0.00,+0.00 -> -0.00,+0.00
+  kodak_ektar_100 on kodak_2302: stored C0 M191.057 Y178.528; shift M -0.00 Y -0.00; new C0 M191.057 Y178.528; mid-grey a*,b* -0.00,+0.00 -> -0.00,+0.00
+  kodak_doublex on kodak_2302: stored C0 M32.9645 Y43.719; shift M +0.00 Y +0.00; new C0 M32.9645 Y43.719; mid-grey a*,b* -0.00,+0.00 -> -0.00,+0.00

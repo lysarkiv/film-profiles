@@ -1,9 +1,9 @@
 # Film pack, format 1. See docs/pack-format.md in https://github.com/lysarkiv/film-profiles.
 format = 1
 id = "negs-stocks"
-version = "0.23.0-1df3b85"
-name = "Negs film stocks (0.23.0-1df3b85)"
-description = "The 90 film and paper profiles that Negs ships (commit 1df3b85, after 0.23.0): spektrafilm's 31, unchanged, and 59 more converted from Fotufilm or prepared from datasheets by Negs. With the Arctic 2026 (beta04), Mallett 2019 and Athanor 2027 tables."
+version = "0.23.0-1df3b85-r2"
+name = "Negs film stocks (0.23.0-1df3b85-r2)"
+description = "The 90 film and paper profiles that Negs ships (commit 1df3b85, after 0.23.0): spektrafilm's 31, unchanged, and 59 more converted from Fotufilm or prepared from datasheets by Negs. With the Athanor 2027 (default), Arctic 2026 (beta04) and Mallett 2019 tables."
 model = "spektrafilm-28bf883"
 licence = "CC-BY-SA-4.0"
 credits = [
@@ -15,7 +15,7 @@ credits = [
 ]
 
 [tables]
-default = "arctic2026beta04"
+default = "athanor2027"
 
 [filters]
 illuminant = "TH-KG3"

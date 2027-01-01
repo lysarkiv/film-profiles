@@ -24,6 +24,15 @@ licence claim for them. They are shared as spektrafilm shares them, and
 Negs ships the same files. If a rights holder objects, they will be
 removed.
 
+0.23.0-1df3b85-r2 (2027-01-01)
+
+- pack.toml: the default table is now athanor2027 instead of
+  arctic2026beta04, because Athanor 2027 is clearly CC BY-SA 4.0 and
+  Arctic has no licence line of its own. Arctic is still in the pack.
+  Every data file is the same as in 0.23.0-1df3b85. "-r2" means the
+  second revision of this pack for the same Negs data: the Negs version
+  and commit stay, and Lysarkiv needs a new version to add the pack.
+
 0.23.0-1df3b85 (2026-12-28)
 
 - Negs pinned to commit 1df3b85 instead of tag v0.22.1, to take Noah

@@ -14,7 +14,7 @@ changed = false
 
 [[file]]
 path = "CHANGELOG.txt"
-sha256 = "ef2fe4451a392649494fe69a5ac653abc0d1610444036e4719c276442155e096"
+sha256 = "d8980c4eb84b9a1af697e657e9a3155c0a7cf7784e7fb3153b8136e5d707a455"
 repository = "https://github.com/lysarkiv/film-profiles"
 authors = ["Thomas Kjær Aabo"]
 licence = "CC-BY-SA-4.0"
@@ -212,7 +212,7 @@ changed = false
 
 [[file]]
 path = "pack.toml"
-sha256 = "5b2d87615c50cf8718cfcf5ad471a53b9e91de2ce893c0c668ec8a453893596e"
+sha256 = "9945c5017d2772bb5b698aeb62b3209eb34c2e6a5aa97821d2bb1c3ee5e1ff89"
 repository = "https://github.com/lysarkiv/film-profiles"
 authors = ["Thomas Kjær Aabo"]
 licence = "CC-BY-SA-4.0"

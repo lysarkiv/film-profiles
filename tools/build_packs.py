@@ -101,7 +101,7 @@ def profile(src, name):
             "upstream_path": f"profiles/{name}.json"}
 
 
-def spektrafilm_common(src):
+def spektrafilm_common(src, arctic=True):
     """Upstream files every pack built on spektrafilm 28bf883 carries."""
     files = [copy(src, "SPEKTRAFILM_LICENSE.txt", VOLPATO, upstream_path=(
         "license/SPEKTRAFILM_LICENSE.txt" if src == "spektrafilm" else "SPEKTRAFILM_LICENSE.txt"))]
@@ -111,9 +111,26 @@ def spektrafilm_common(src):
               copy(src, "presets/grain.toml", authors, note=note)]
     for path, note in ENLARGER:
         files.append(unconfirmed(copy(src, path, VOLPATO, note=note), CURVES_NOTE))
-    files += [unconfirmed(copy(src, TABLE.format("arctic2026beta04", ext), VOLPATO), TABLE_NOTE)
-              for ext in ("npy", "toml")]
+    if arctic:
+        files += [unconfirmed(copy(src, TABLE.format("arctic2026beta04", ext), VOLPATO), TABLE_NOTE)
+                  for ext in ("npy", "toml")]
     return files
+
+
+def athanor_files(npy_src):
+    """Athanor 2027 and its licence. The descriptor is always Negs's copy: Lysarkiv refuses
+    two descriptors with different bytes for the same table, and the Negs pack ships that one."""
+    npy = (copy("negs", TABLE.format("athanor2027", "npy"), ATHANOR,
+                note="Same bytes as athanor commit 64ce7c0, tables/athanor2027_reflectance_xy_tc.npy")
+           if npy_src == "negs" else
+           copy("athanor", TABLE.format("athanor2027", "npy"), ATHANOR,
+                upstream_path="tables/athanor2027_reflectance_xy_tc.npy"))
+    return [
+        npy,
+        copy("negs", TABLE.format("athanor2027", "toml"), ATHANOR + ["Noah Haasis (comments)"],
+             note="Athanor's descriptor with Negs's comments added"),
+        copy("athanor", "ATHANOR_LICENSE-DATA.md", ATHANOR, upstream_path="LICENSE-DATA.md"),
+    ]
 
 
 def recipes(negs_profiles):
@@ -122,6 +139,17 @@ def recipes(negs_profiles):
     starter += [
         made_here("filters/neutral_print_filters.json", VOLPATO + OWN,
                   change="Re-solved for the Arctic 2026 (beta04) table with tools/solve_neutral_filters.py "
+                         "(spektrafilm's solve_neutral_filter_shifts); only the starter pairs are kept",
+                  derived=("spektrafilm", "filters/neutral_print_filters.json")),
+        made_here("pack.toml", OWN), made_here("CHANGELOG.txt", OWN),
+    ]
+
+    # 1.1.0: Athanor 2027 instead of Arctic, filters solved again for it.
+    starter_athanor = spektrafilm_common("spektrafilm", arctic=False) + athanor_files("athanor")
+    starter_athanor += [profile("spektrafilm", n) for n in STARTER_PROFILES]
+    starter_athanor += [
+        made_here("filters/neutral_print_filters.json", VOLPATO + OWN,
+                  change="Re-solved for the Athanor 2027 table with tools/solve_neutral_filters.py "
                          "(spektrafilm's solve_neutral_filter_shifts); only the starter pairs are kept",
                   derived=("spektrafilm", "filters/neutral_print_filters.json")),
         made_here("pack.toml", OWN), made_here("CHANGELOG.txt", OWN),
@@ -141,17 +169,14 @@ def recipes(negs_profiles):
         copy("negs", "FOTUFILM_LICENSE.txt", ["MUAStudio Inc. (Fotufilm)"]),
         copy("negs", "NEGS_CHANGELOG.txt", ["Noah Haasis"], upstream_path="CHANGELOG.txt",
              note="Negs's record of its changes from spektrafilm and Fotufilm, unchanged"),
-        copy("negs", TABLE.format("athanor2027", "npy"), ATHANOR,
-             note="Same bytes as athanor commit 64ce7c0, tables/athanor2027_reflectance_xy_tc.npy"),
-        copy("negs", TABLE.format("athanor2027", "toml"), ATHANOR + ["Noah Haasis (comments)"],
-             note="Athanor's descriptor with Negs's comments added"),
-        copy("athanor", "ATHANOR_LICENSE-DATA.md", ATHANOR, upstream_path="LICENSE-DATA.md"),
         made_here("pack.toml", OWN), made_here("CHANGELOG.txt", OWN),
     ]
+    negs += athanor_files("negs")
     negs += [unconfirmed(copy("negs", TABLE.format("mallett2019", e), MALLETT_AUTHORS), TABLE_NOTE)
              for e in ("npy", "toml")]
     negs += [profile("negs", n) for n in negs_profiles]
-    return {"starter-1.0.0": starter, "spektrafilm-1.0.0": full, "negs-stocks-0.23.0-1df3b85": negs}
+    return {"starter-1.0.0": starter, "starter-1.1.0": starter_athanor,
+            "spektrafilm-1.0.0": full, "negs-stocks-0.23.0-1df3b85-r2": negs}
 
 
 _spektrafilm_dir = None

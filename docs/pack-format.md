@@ -6,11 +6,12 @@ A pack is a folder, or a `.zip` holding exactly one such folder. The
 folder is named `<id>-<version>`.
 
 ```
-starter-1.0.0/
+starter-1.1.0/
   pack.toml                           about the pack (below)
   SOURCES.toml                        where every file comes from, with its SHA-256
   CHANGELOG.txt                       every change from upstream
   SPEKTRAFILM_LICENSE.txt             upstream licence files, unchanged
+  ATHANOR_LICENSE-DATA.md
   profiles/*.json                     spektrafilm profile format
   presets/couplers.toml               per-stock DIR coupler values
   presets/grain.toml                  per-stock grain values
@@ -24,14 +25,15 @@ starter-1.0.0/
 Apart from `pack.toml` and `SOURCES.toml`, every file follows
 spektrafilm's own layout and file formats at the commit named in `model`, so the same code
 reads spektrafilm's data folder and a pack. Other licence files (for
-example `FOTUFILM_LICENSE.txt`) sit next to `SPEKTRAFILM_LICENSE.txt`.
+example `FOTUFILM_LICENSE.txt` or
+`ATHANOR_LICENSE-DATA.md`) sit next to `SPEKTRAFILM_LICENSE.txt`.
 
 **`pack.toml`:**
 
 ```toml
 format = 1                         # this format; a reader refuses other numbers
 id = "starter"                     # lower case letters, digits and "-"
-version = "1.0.0"
+version = "1.1.0"
 name = "Starter films"             # shown in Settings
 description = "..."
 model = "spektrafilm-28bf883"      # model and data layout the files were written for
@@ -39,11 +41,11 @@ licence = "CC-BY-SA-4.0"           # SPDX, for the profiles; each file's own lic
 credits = ["spektrafilm by Andrea Volpato, ... Licensed CC BY-SA 4.0. Modified by ..."]
 
 [tables]
-default = "arctic2026beta04"       # optional; a table identifier in this pack
+default = "athanor2027"            # optional; a table identifier in this pack
 
 [filters]
 illuminant = "TH-KG3"              # enlarger lamp the neutral filters are for
-neutral_solved_for = "arctic2026beta04"   # table the neutral filters were solved with
+neutral_solved_for = "athanor2027"   # table the neutral filters were solved with
 ```
 
 The `credits` lines are what an app shows for the pack (for example in an
@@ -86,6 +88,13 @@ show such a file's credit but make no licence claim for it.
   Y 50, as in spektrafilm.
 
 ## Spectral tables and neutral filters
+
+The starter and Negs packs use **Athanor 2027** by default. Its licence
+is clear (CC BY-SA 4.0), while Arctic 2026 (beta04) has no licence line of
+its own. Athanor uses the same file format as Arctic. Lysarkiv treats two
+tables with the same `.npy` as one table, and refuses them if their
+`.toml` files differ, so every pack ships the same Athanor descriptor
+(Negs's copy, with comments).
 
 There is **no Hanatos 2025 table** in any pack: it has no stated licence.
 spektrafilm's and Negs's neutral print filters were tuned with it, so the

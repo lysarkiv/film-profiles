@@ -10,9 +10,14 @@ a `SOURCES.toml` recording where each file came from.
 
 | Pack | What's in it | Size |
 |---|---|---|
-| `starter-1.0.0` | Portra 400, Gold 200 and Ektar 100 printed on Portra Endura; Provia 100F scanned; Double-X printed on 2302. Neutral print filters solved again for the Arctic table. | 7.3 MB |
+| `starter-1.1.0` | Portra 400, Gold 200 and Ektar 100 printed on Portra Endura; Provia 100F scanned; Double-X printed on 2302. Athanor 2027 table, with neutral print filters solved again for it. | 7.3 MB |
+| `starter-1.0.0` | The same films with the Arctic table instead. Kept so looks made with it keep working. | 7.3 MB |
 | `spektrafilm-1.0.0` | All 31 spektrafilm profiles, unchanged. Arctic and Mallett tables. | 17 MB |
-| `negs-stocks-0.23.0-1df3b85` | The 90 profiles Negs ships at commit `1df3b85` (after 0.23.0): spektrafilm's 31, and 59 that Negs converted from Fotufilm or made from datasheets. Arctic, Mallett and Athanor tables. | 30 MB |
+| `negs-stocks-0.23.0-1df3b85-r2` | The 90 profiles Negs ships at commit `1df3b85` (after 0.23.0): spektrafilm's 31, and 59 that Negs converted from Fotufilm or made from datasheets. Athanor (the default), Arctic and Mallett tables. | 30 MB |
+
+Athanor 2027 is the default table in the starter and Negs packs, because
+its licence is clear (CC BY-SA 4.0). The spektrafilm pack mirrors
+spektrafilm, so it keeps Arctic.
 
 ## Using a pack
 
@@ -47,12 +52,12 @@ stock a profile simulates. No maker endorses this.
 ## Licence
 
 The profiles, presets and neutral print filters are CC BY-SA 4.0, like the
-data they come from. The licences of the enlarger filter curves and of the
-Arctic and Mallett tables are not confirmed yet: `SOURCES.toml` marks them
-`NOASSERTION` and makes no licence claim for them. They are shared as
-spektrafilm shares them, and Negs ships the same files. If you hold the
-rights to one of them and would like it removed, write to
-`lysarkiv@tkjaer.anonaddy.com`.
+data they come from, and so is the Athanor 2027 table. The licences of
+the enlarger filter curves and of the Arctic and Mallett tables are not
+confirmed yet: `SOURCES.toml` marks them `NOASSERTION` and makes no
+licence claim for them. They are shared as spektrafilm shares them, and
+Negs ships the same files. If you hold the rights to one of them and
+would like it removed, write to `lysarkiv@tkjaer.anonaddy.com`.
 
 The scripts in `tools/` are GPL-3.0-or-later, like Lysarkiv.
 
@@ -77,10 +82,14 @@ To rebuild, check out the upstream projects at the pinned commits:
 | Athanor | `64ce7c0313ecce074afcf529a268c5d8192e42fc` |
 
 ```sh
-# 1. Solve the starter's neutral print filters for Arctic. The first run
-#    installs spektrafilm's dependencies and takes about a minute.
-uv run --group solve tools/solve_neutral_filters.py SPEKTRAFILM/src arctic2026beta04 \
-  packs/starter-1.0.0/filters/neutral_print_filters.json \
+# 1. Solve the starter's neutral print filters for Athanor. spektrafilm
+#    finds tables in its data folder, so copy Athanor's table there first.
+#    The first run installs spektrafilm's dependencies and takes about a
+#    minute. (Starter 1.0.0 was solved the same way with arctic2026beta04.)
+cp ATHANOR/tables/athanor2027_reflectance_xy_tc.* \
+  SPEKTRAFILM/src/spektrafilm/data/luts/spectral_upsampling/
+uv run --group solve tools/solve_neutral_filters.py SPEKTRAFILM/src athanor2027 \
+  packs/starter-1.1.0/filters/neutral_print_filters.json \
   kodak_portra_400:kodak_portra_endura kodak_gold_200:kodak_portra_endura \
   kodak_ektar_100:kodak_portra_endura kodak_doublex:kodak_portra_endura \
   kodak_portra_400:kodak_2302 kodak_gold_200:kodak_2302 \
@@ -90,10 +99,13 @@ uv run --group solve tools/solve_neutral_filters.py SPEKTRAFILM/src arctic2026be
 uv run tools/build_packs.py build --spektrafilm SPEKTRAFILM --negs NEGS --athanor ATHANOR
 
 # 3. Make a release zip. The same files always give the same zip.
-uv run tools/build_packs.py zip packs/starter-1.0.0 dist
+uv run tools/build_packs.py zip packs/starter-1.1.0 dist
 ```
 
 `build` refuses checkouts at other commits. `pack.toml` and
 `CHANGELOG.txt` are written by hand. Change a pack only by bumping its
-version, and record the change in its `CHANGELOG.txt`. The pack format is
+version, and record the change in its `CHANGELOG.txt`: Lysarkiv installs
+each version as its own folder and will not add a version it already has.
+The Negs pack's version is Negs's version and commit; when only our own
+files change, it gets `-r2`, `-r3` and so on. The pack format is
 described in [docs/pack-format.md](docs/pack-format.md).
